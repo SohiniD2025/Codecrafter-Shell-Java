@@ -24,7 +24,7 @@ public class Main {
                 }
 
                 else{
-                    System.out.println(command.substring(5) + ":  not found");
+                    System.out.println(command.substring(5) + ": not found");
                 }
                 continue;
             }
