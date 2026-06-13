@@ -8,8 +8,8 @@ public class Main {
 
             System.out.print("$ ");
             String command = scanner.nextLine();
-            System.out.print(command + ": command not found");
-            
+            System.out.println(command + ": command not found");
+
         }
     }
 }
