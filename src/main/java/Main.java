@@ -17,8 +17,18 @@ public class Main {
                 System.out.println(command.substring(5));
                 continue;
             }
+            
+            if(command.startsWith("type ")){
+                if(command.substring(5).equals("echo ") || command.substring(5).equals("exit ")|| command.substring(5).equals("type ")) {
+                    System.out.println(command+" is a shell builtin");
+                }
 
-            System.out.println(command + ": command not found");
+                else{
+                    System.out.println(command + ": command not found");
+                }
+                continue;
+            }
+             System.out.println(command + ": command not found"); 
 
         }
     }
