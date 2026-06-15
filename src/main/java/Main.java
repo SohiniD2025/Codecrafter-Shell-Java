@@ -14,9 +14,13 @@ public class Main {
                 break;
             }
 
-            if(command.startsWith("echo ")){
+            else if(command.startsWith("echo ")){
                 System.out.println(command.substring(5));
                 continue;
+            }
+
+            else if(command.equals("pwd")){
+                System.out.println(System.getProperty("user.dir"));
             }
             
             if(command.startsWith("type ")){
