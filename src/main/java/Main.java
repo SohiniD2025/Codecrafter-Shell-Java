@@ -21,6 +21,7 @@ public class Main {
 
             else if(command.equals("pwd")){
                 System.out.println(System.getProperty("user.dir"));
+                continue;
             }
             
             if(command.startsWith("type ")){
