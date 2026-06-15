@@ -28,6 +28,7 @@ public class Main {
 
                 if (cmd.equals("echo") ||
                     cmd.equals("exit") ||
+                     cmd.equals("pwd") ||
                     cmd.equals("type")) {
 
                     System.out.println(cmd + " is a shell builtin");
