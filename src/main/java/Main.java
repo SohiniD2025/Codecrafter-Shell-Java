@@ -25,7 +25,7 @@ public class Main {
                 else if (c == '"' && !inSingleQuote) {
                     inDoubleQuote = !inDoubleQuote;
                 }
-                 else if (c == ' ' && !inSingleQuote) {
+                 else if (c == ' ' && !inSingleQuote && !inDoubleQuote) {
                     if (current.length() > 0) {
                         partsList.add(current.toString());
                         current.setLength(0);
