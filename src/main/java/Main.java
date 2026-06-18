@@ -13,6 +13,34 @@ public class Main {
             System.out.print("$ ");
             String command = scanner.nextLine();
 
+            List<String> partsList = new ArrayList<>();
+            StringBuilder current = new StringBuilder();
+            boolean inSingleQuote = false;
+
+            for (char c : command.toCharArray()) {
+                if (c == '\'') {
+                    inSingleQuote = !inSingleQuote;
+                } else if (c == ' ' && !inSingleQuote) {
+                    if (current.length() > 0) {
+                        partsList.add(current.toString());
+                        current.setLength(0);
+                    }
+                } else {
+                    current.append(c);
+                }
+            }
+
+            if (current.length() > 0) {
+                partsList.add(current.toString());
+            }
+            if (partsList.isEmpty()) {
+                continue;
+            }
+
+            String[] parts = partsList.toArray(new String[0]);
+            String executable = parts[0];
+
+
             if (command.equals("exit")) {
                 break;
             }
@@ -86,28 +114,7 @@ public class Main {
                 continue;
             }
             
-            List<String> partsList = new ArrayList<>();
-            StringBuilder current = new StringBuilder();
-            boolean inSingleQuote = false;
-
-            for(char c: command.toCharArray()){
-                if (c == '\''){
-                    inSingleQuote=!inSingleQuote;
-                }else if(c == ' ' && !inSingleQuote){
-                    if(current.length()>0){
-                        partsList.add(current.toString());
-                        current.setLength(0);
-                    }
-                }else{
-                        current.append(c);
-                    }
-                }
-                if (current.length() > 0) {
-    partsList.add(current.toString());
-            }
-
-            String[] parts = partsList.toArray(new String[0]);
-            String executable = parts[0];
+            
 
             String path = System.getenv("PATH");
             String[] directories = path.split(":");
