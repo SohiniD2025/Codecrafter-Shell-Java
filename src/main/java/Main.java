@@ -5,6 +5,7 @@ public class Main {
     public static void main(String[] args) throws Exception {
         
         Scanner scanner = new Scanner(System.in);
+        File currentDirectory = new File(System.getProperty("user.dir"));
         while(true){
 
             System.out.print("$ ");
@@ -20,7 +21,21 @@ public class Main {
             }
 
             else if(command.equals("pwd")){
-                System.out.println(System.getProperty("user.dir"));
+                System.out.println(System.getProperty(currentDirectory.getCanonicalPath()));
+                continue;
+            }
+
+            else if (command.startsWith("cd ")) {
+                String path = command.substring(3).trim();
+
+                File dir = new File(path);
+
+                if (dir.exists() && dir.isDirectory()) {
+                    currentDirectory = dir.getCanonicalFile();
+                } else {
+                    System.out.println("cd: " + path + ": No such file or directory");
+                }
+
                 continue;
             }
             
