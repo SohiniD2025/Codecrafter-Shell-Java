@@ -28,11 +28,20 @@ public class Main {
             else if (command.startsWith("cd ")) {
                 String path = command.substring(3).trim();
 
-                File dir = new File(path);
+                File dir;
 
-                if (dir.exists() && dir.isDirectory()) {
-                    currentDirectory = dir.getCanonicalFile();
-                } else {
+                if(new File(path).isAbsolute()){
+                    dir = new File(path);
+                }
+                else{
+                    dir = new File(currentDirectory,path);
+                }
+
+                dir=dir.getCanonicalFile();
+                if(dir.exists() && dir.isDirectory()){
+                    currentDirectory = dir;
+                }
+                else {
                     System.out.println("cd: " + path + ": No such file or directory");
                 }
 
