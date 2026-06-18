@@ -45,8 +45,14 @@ public class Main {
                 break;
             }
 
-            else if(command.startsWith("echo ")){
-                System.out.println(command.substring(5));
+            if (parts[0].equals("echo")) {
+                for (int i = 1; i < parts.length; i++) {
+                    if (i > 1) {
+                        System.out.print(" ");
+                    }
+                    System.out.print(parts[i]);
+                }
+                System.out.println();
                 continue;
             }
 
