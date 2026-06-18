@@ -27,6 +27,9 @@ public class Main {
 
             else if (command.startsWith("cd ")) {
                 String path = command.substring(3).trim();
+                if (path.equals("~")) {
+                    path = System.getenv("HOME");
+                }
 
                 File dir;
 
