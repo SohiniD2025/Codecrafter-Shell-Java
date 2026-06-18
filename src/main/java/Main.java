@@ -19,7 +19,7 @@ public class Main {
             boolean inDoubleQuote = false;
 
             for (char c : command.toCharArray()) {
-                if (c == '\'') {
+                if (c == '\'' && !inDoubleQuote) {
                     inSingleQuote = !inSingleQuote;
                 }
                 else if (c == '"' && !inSingleQuote) {
