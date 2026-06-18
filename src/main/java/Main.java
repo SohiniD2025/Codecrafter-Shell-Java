@@ -16,11 +16,16 @@ public class Main {
             List<String> partsList = new ArrayList<>();
             StringBuilder current = new StringBuilder();
             boolean inSingleQuote = false;
+            boolean inDoubleQuote = false;
 
             for (char c : command.toCharArray()) {
                 if (c == '\'') {
                     inSingleQuote = !inSingleQuote;
-                } else if (c == ' ' && !inSingleQuote) {
+                }
+                else if (c == '"' && !inSingleQuote) {
+                    inDoubleQuote = !inDoubleQuote;
+                }
+                 else if (c == ' ' && !inSingleQuote) {
                     if (current.length() > 0) {
                         partsList.add(current.toString());
                         current.setLength(0);
