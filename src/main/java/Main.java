@@ -21,7 +21,7 @@ public class Main {
             }
 
             else if(command.equals("pwd")){
-                System.out.println(System.getProperty(currentDirectory.getCanonicalPath()));
+                System.out.println(currentDirectory.getCanonicalPath());
                 continue;
             }
 
