@@ -1,4 +1,6 @@
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -84,7 +86,27 @@ public class Main {
                 continue;
             }
             
-            String[] parts = command.split(" ");
+            List<String> partsList = new ArrayList<>();
+            StringBuilder current = new StringBuilder();
+            boolean inSingleQuote = false;
+
+            for(char c: command.toCharArray()){
+                if (c == '\''){
+                    inSingleQuote=!inSingleQuote;
+                }else if(c == ' ' && !inSingleQuote){
+                    if(current.length()>0){
+                        partsList.add(current.toString());
+                        current.setLength(0);
+                    }
+                }else{
+                        current.append(c);
+                    }
+                }
+                if (current.length() > 0) {
+    partsList.add(current.toString());
+            }
+
+            String[] parts = partsList.toArray(new String[0]);
             String executable = parts[0];
 
             String path = System.getenv("PATH");
