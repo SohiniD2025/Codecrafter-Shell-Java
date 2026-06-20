@@ -85,7 +85,7 @@ public class Main {
 parts = actualArgs.toArray(new String[0]);
 String executable = parts[0];
 
-            if (command.equals("exit")) {
+            if (parts[0].equals("exit")) {
                 break;
             }
 
@@ -100,6 +100,10 @@ String executable = parts[0];
         sb.append(parts[i]);
     }
 
+    if(errorFile != null){
+        new java.io.PrintWriter(errorFile).close();
+    }
+
     if (outputFile != null) {
         java.io.PrintWriter pw = new java.io.PrintWriter(outputFile);
         pw.println(sb.toString());
@@ -111,7 +115,7 @@ String executable = parts[0];
     continue;
 }
 
-            else if(command.equals("pwd")){
+            else if(parts[0].equals("pwd")){
                 System.out.println(currentDirectory.getCanonicalPath());
                 continue;
             }
