@@ -63,7 +63,7 @@ public class Main {
             }
 
             String[] parts = partsList.toArray(new String[0]);
-            String executable = parts[0];
+
 
             String outputFile = null;
             List<String> actualArgs = new ArrayList<>();
