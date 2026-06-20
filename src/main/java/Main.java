@@ -17,8 +17,19 @@ public class Main {
             StringBuilder current = new StringBuilder();
             boolean inSingleQuote = false;
             boolean inDoubleQuote = false;
+            boolean escapeNext =false;
 
             for (char c : command.toCharArray()) {
+                if(escapeNext){
+                    current.append(c);
+                    escapeNext = false;
+                    continue;
+                }
+
+                if(c=='\\' && !inSingleQuote && !inDoubleQuote){
+                    escapeNext=true;
+                    continue;
+                }
                 if (c == '\'' && !inDoubleQuote) {
                     inSingleQuote = !inSingleQuote;
                 }
