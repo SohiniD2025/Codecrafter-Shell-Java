@@ -21,12 +21,21 @@ public class Main {
 
             for (char c : command.toCharArray()) {
                 if(escapeNext){
-                    current.append(c);
+                    if(inDoubleQuote){
+                        if(c=='"' ||c=='\\'){
+                            current.append(c);
+                        }else{
+                            current.append('\\');
+                            current.append(c);
+                        }
+                    }else{
+                        current.append(c);
+                    }
                     escapeNext = false;
                     continue;
                 }
 
-                if(c=='\\' && !inSingleQuote && !inDoubleQuote){
+                if(c=='\\'){
                     escapeNext=true;
                     continue;
                 }
