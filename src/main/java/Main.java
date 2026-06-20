@@ -66,16 +66,21 @@ public class Main {
 
 
             String outputFile = null;
+            String errorFile = null;
             List<String> actualArgs = new ArrayList<>();
 
             for (int i = 0; i < parts.length; i++) {
                 if ((parts[i].equals(">") || parts[i].equals("1>")) && i + 1 < parts.length) {
                 outputFile = parts[i + 1];
                 i++; 
-            } else {
-            actualArgs.add(parts[i]);
+            } 
+            else if(parts[i].equals("2>") && i + 1 < parts.length) {
+                 errorFile = parts[i + 1];
+                i++;
+            }else{
+                actualArgs.add(parts[i]);
             }
-    }
+        }
 
 parts = actualArgs.toArray(new String[0]);
 String executable = parts[0];
