@@ -35,7 +35,7 @@ public class Main {
                     continue;
                 }
 
-                if(c=='\\'){
+                if(c=='\\' && !inSingleQuote){
                     escapeNext=true;
                     continue;
                 }
