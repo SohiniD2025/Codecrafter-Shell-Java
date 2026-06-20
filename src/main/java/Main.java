@@ -191,9 +191,14 @@ pb.directory(currentDirectory);
 
 if (outputFile != null) {
     pb.redirectOutput(new File(outputFile));
-    pb.redirectError(ProcessBuilder.Redirect.INHERIT);
 } else {
-    pb.inheritIO();
+    pb.redirectOutput(ProcessBuilder.Redirect.INHERIT);
+}
+
+if (errorFile != null) {
+    pb.redirectError(new File(errorFile));
+} else {
+    pb.redirectError(ProcessBuilder.Redirect.INHERIT);
 }
                     Process process= pb.start();
                     process.waitFor();
