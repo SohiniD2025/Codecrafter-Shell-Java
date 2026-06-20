@@ -65,21 +65,46 @@ public class Main {
             String[] parts = partsList.toArray(new String[0]);
             String executable = parts[0];
 
+            String outputFile = null;
+            List<String> actualArgs = new ArrayList<>();
+
+            for (int i = 0; i < parts.length; i++) {
+                if ((parts[i].equals(">") || parts[i].equals("1>")) && i + 1 < parts.length) {
+                outputFile = parts[i + 1];
+                i++; 
+            } else {
+            actualArgs.add(parts[i]);
+            }
+    }
+
+parts = actualArgs.toArray(new String[0]);
+String executable = parts[0];
 
             if (command.equals("exit")) {
                 break;
             }
 
             if (parts[0].equals("echo")) {
-                for (int i = 1; i < parts.length; i++) {
-                    if (i > 1) {
-                        System.out.print(" ");
-                    }
-                    System.out.print(parts[i]);
-                }
-                System.out.println();
-                continue;
-            }
+
+            StringBuilder sb = new StringBuilder();
+
+            for (int i = 1; i < parts.length; i++) {
+                 if (i > 1) {
+            sb.append(" ");
+        }
+        sb.append(parts[i]);
+    }
+
+    if (outputFile != null) {
+        java.io.PrintWriter pw = new java.io.PrintWriter(outputFile);
+        pw.println(sb.toString());
+        pw.close();
+    } else {
+        System.out.println(sb.toString());
+    }
+
+    continue;
+}
 
             else if(command.equals("pwd")){
                 System.out.println(currentDirectory.getCanonicalPath());
@@ -157,7 +182,14 @@ public class Main {
 
                 if(file.exists() && file.canExecute()){
                     ProcessBuilder pb = new ProcessBuilder(parts);
-                    pb.inheritIO();
+pb.directory(currentDirectory);
+
+if (outputFile != null) {
+    pb.redirectOutput(new File(outputFile));
+    pb.redirectError(ProcessBuilder.Redirect.INHERIT);
+} else {
+    pb.inheritIO();
+}
                     Process process= pb.start();
                     process.waitFor();
 
